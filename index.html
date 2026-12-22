@@ -13,22 +13,36 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans
 header{background:#fff;border-bottom:1px solid #d6dce3;padding:32px 0 24px}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
 header p{margin:0 0 20px;max-width:62ch;color:#4a5564}
-.ayar{display:flex;flex-wrap:wrap;gap:12px}
-.ayar label{flex:1 1 240px;max-width:420px;font-weight:600;font-size:15px}
-.ayar input{display:block;width:100%;margin-top:4px;min-height:48px;padding:0 14px;font:inherit;font-weight:400;border:1px solid #7b8794;border-radius:8px;background:#fff;color:inherit}
-.hata{margin:8px 0 0!important;color:#b42318!important;min-height:24px;font-size:15px}
+.alanlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 16px}
+form label{display:block;font-weight:600;font-size:15px}
+form :is(input,select,textarea){display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 14px;font:inherit;font-weight:400;border:1px solid #7b8794;border-radius:8px;background:#fff;color:inherit}
+form select{-webkit-appearance:none;appearance:none;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23374151' stroke-width='2'/%3E%3C/svg%3E") right 14px center/12px no-repeat}
+form ::placeholder{color:#667080;opacity:1}
+#ayar .tik{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:400;font-size:16px}
+#ayar .tik input,#ayar .gunler input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:#14532d}
+.gunler{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.renkler{display:flex;gap:16px}.renkler[hidden]{display:none}
+#ayar .renkler input{width:96px;padding:4px}
+details{margin-top:8px}details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;width:fit-content;text-decoration:underline;text-underline-offset:4px}
+fieldset{border:0;border-top:1px solid #d6dce3;margin:0 0 20px;padding:16px 0 0}
+legend{float:left;width:100%;font-size:18px;font-weight:700;margin-bottom:10px}legend+*{clear:both}
+header .not{margin:8px 0 0;font-size:15px}
+code{background:#eef1f4;padding:1px 5px;border-radius:4px}
+.hata{margin:8px 0 0!important;color:#b42318!important;font-size:15px}.hata:empty{display:none}
 .filtre{position:sticky;top:0;z-index:20;background:#eef1f4;border-bottom:1px solid #d6dce3}
 .filtre .sar{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
 button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #7b8794;background:#fff;color:#1c2430;cursor:pointer;white-space:nowrap}
 button:hover{background:#f3f6f9}
 button[aria-pressed=true],.kopya{background:#14532d;border-color:#14532d;color:#fff}
 .kopya:hover{background:#0f3f22}
-:is(button,input):focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;padding-top:20px;padding-bottom:140px}
+:is(button,input,select,textarea,summary):focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;padding-top:20px;padding-bottom:40px}
+footer{padding-top:24px;padding-bottom:160px;border-top:1px solid #d6dce3}footer li{margin-bottom:6px}footer :is(ol,p){max-width:75ch}footer a{color:#14532d}
 .kart{background:#fff;border:1px solid #d6dce3;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .kart[hidden]{display:none}
 /* transform: içindeki position:fixed butonu bu kutuda tutar */
-.ekran{position:relative;height:290px;overflow:hidden;transform:translateZ(0);background:#dfe5eb}
+.ekran{position:relative;height:290px;overflow:hidden;transform:translateZ(0);container-type:inline-size;--wt-en:100cqw;background:#dfe5eb;cursor:pointer}
+.kart[data-k=akilli] .ekran{height:490px}
 .sayfa{position:absolute;inset:0;padding:18px}
 .sayfa i{display:block;height:10px;margin-bottom:10px;border-radius:5px;background:#c3ccd6}
 .sayfa i:first-child{height:84px;border-radius:8px;margin-bottom:16px;background:#b4c0cc}
@@ -44,89 +58,58 @@ h2 span{color:#5b6675;font-weight:400;margin-right:6px}
 <body>
 <header><div class="sar">
   <h1>Mobil WhatsApp ve telefon butonları</h1>
-  <p><span id="adet"></span> hazır tasarım. Numaranı yaz, beğendiğin butonun kodunu kopyala, sitene yapıştır. Eklenti gerekmez, butonlar sitende yalnızca telefonda görünür.</p>
-  <div class="ayar">
-    <label>Telefon numaran<input id="no" type="tel" inputmode="tel" autocomplete="off" placeholder="0532 123 45 67" aria-describedby="hata"></label>
-    <label>WhatsApp hazır mesajı<input id="msg" value="Merhaba, bilgi almak istiyorum."></label>
-  </div>
-  <p class="hata" id="hata" role="status"></p>
+  <p><span id="adet"></span> hazır tasarım, ücretsiz. Numaranı yaz, beğendiğin butonun kodunu kopyala, sitene yapıştır. Eklenti ve üyelik gerekmez.</p>
+  <form id="ayar" autocomplete="off">
+    <div class="alanlar">
+      <label>Telefon numaran<input name="tel" type="tel" placeholder="0532 123 45 67"></label>
+      <label>WhatsApp hazır mesajı<input name="mesaj" value="Merhaba, bilgi almak istiyorum."></label>
+    </div>
+    <p class="hata" id="hata" role="status"></p>
+    <details>
+      <summary>Ayrıntılı ayarlar</summary>
+      <fieldset><legend>Yazılar ve renkler</legend><div class="alanlar">
+        <label>WhatsApp numaran farklıysa<input name="wa" type="tel" placeholder="Boşsa telefon numaran kullanılır"></label>
+        <label>Firma adı<input name="firma" value="Firma Adınız"></label>
+        <label>Karşılama yazısı<input name="selam" value="Merhaba! Size nasıl yardımcı olabiliriz?"></label>
+        <label>Arama butonu yazısı<input name="ara" value="Hemen Ara" maxlength="16"></label>
+        <label>WhatsApp butonu yazısı<input name="yaz" value="WhatsApp" maxlength="16"></label>
+        <label>Butonlar<select name="kanal"><option value="hepsi">Telefon ve WhatsApp</option><option value="tel">Yalnızca telefon</option><option value="wa">Yalnızca WhatsApp</option></select></label>
+      </div>
+      <label class="tik"><input type="checkbox" name="renk">Kendi renklerimi kullan</label>
+      <div class="renkler" id="renkler" hidden><label>Telefon<input type="color" name="telRenk" value="#1d4ed8"></label><label>WhatsApp<input type="color" name="waRenk" value="#0b7a5b"></label></div>
+      <p class="not">Mesajda <code>{sayfa}</code> sayfanın adını, <code>{adres}</code> bağlantısını yazar.</p></fieldset>
+      <fieldset><legend>Ne zaman görünsün</legend><div class="alanlar">
+        <label>Kaç saniye sonra<input name="gecikme" type="number" min="0" max="600" value="0"></label>
+        <label>Sayfanın yüzde kaçı kaydırılınca<input name="kaydir" type="number" min="0" max="100" value="0"></label>
+        <label>Çalışma saati dışında<select name="kapali"><option value="goster">Aynen göster</option><option value="yaz">Yalnızca WhatsApp’ı göster</option><option value="gizle">Tamamen gizle</option></select></label>
+        <label>Açılış<input name="bas" type="time" value="09:00"></label>
+        <label>Kapanış<input name="son" type="time" value="18:00"></label>
+      </div>
+      <div class="gunler" role="group" aria-label="Çalışma günleri" id="gunler"></div>
+      <label class="tik"><input type="checkbox" name="asagiGizle">Aşağı kaydırırken gizle, yukarı kaydırınca göster</label></fieldset>
+      <fieldset><legend>Nerede görünsün</legend><div class="alanlar">
+        <label>Cihaz<select name="cihaz"><option value="mobil">Yalnızca telefon</option><option value="hepsi">Telefon ve bilgisayar</option></select></label>
+        <label>Sayfalar<select name="sayfaMod"><option value="gizle">Şu sayfalarda gizle</option><option value="goster">Yalnızca şu sayfalarda göster</option></select></label>
+        <label>Sayfa adresleri<input name="sayfalar" placeholder="/iletisim, /blog"></label>
+      </div><p class="not">Boş bırakırsan her sayfada görünür. Virgülle ayır, ana sayfa için <code>/</code> yaz.</p></fieldset>
+      <fieldset><legend>Ölçüm ve temsilciler</legend>
+      <label class="tik"><input type="checkbox" name="olcum">Tıklamaları Google Analytics, Tag Manager ve Meta Pixel’e bildir</label>
+      <label>Temsilciler (her satıra: ad, görev, numara)<textarea name="ekip" rows="3">Satış, Fiyat ve teklif
+Destek, Sipariş sonrası yardım</textarea></label>
+      <p class="not">Numara yazmazsan WhatsApp numaran kullanılır. “Temsilci listesi” tasarımında görünür.</p></fieldset>
+      <button type="button" id="sifirla">Ayarları sıfırla</button>
+    </details>
+  </form>
 </div></header>
 <div class="filtre"><div class="sar" id="filtre" role="group" aria-label="Tasarım türü"></div></div>
 <main class="sar" id="liste"></main>
+<footer class="sar"><h2>Nasıl eklenir?</h2><ol><li>Numaranı yaz ve bir tasarımın <b>Kodu kopyala</b> düğmesine bas.</li><li><b>Elementor:</b> footer şablonuna bir HTML bileşeni koyup yapıştır. <b>Diğer siteler:</b> kodu <code>&lt;/body&gt;</code> etiketinden hemen önce yapıştır.</li><li>Önbellek kullanıyorsan temizle ve telefonundan dene.</li></ol><p>Yazdıkların yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez. WhatsApp ile resmî bir bağlantımız yoktur. <a href="https://github.com/idrisayirkan/whatshap-phone">Kaynak kod GitHub’da</a></p></footer>
 <div id="mesaj" role="status"></div>
 <div id="canli"></div>
+<script src="qrcode.js"></script>
 <script src="tasarimlar.js"></script>
-<script>
-const GRUP = {hepsi:'Hepsi',cubuk:'Çubuklar',kapsul:'Yüzen butonlar',yuvarlak:'Yuvarlak ikonlar',yan:'Yan kenar',acilir:'Açılır menü',kart:'Kartlar'};
-const $ = id => document.getElementById(id);
-let deneNo = 0, sayac;
-
-function numara() {
-  let n = $('no').value.replace(/\D/g, '').replace(/^00/, '');
-  if (/^0\d{10}$/.test(n)) n = '9' + n;
-  else if (/^[2-5]\d{9}$/.test(n)) n = '90' + n;
-  return n;
-}
-const gecerli = n => /^\d{11,15}$/.test(n) && (!n.startsWith('90') || n.length === 12);
-function veri() {
-  let n = numara();
-  if (!gecerli(n)) n = '905000000000';
-  return {
-    tel: 'tel:+' + n, sms: 'sms:+' + n,
-    wa: `https://wa.me/${n}?text=${encodeURIComponent($('msg').value)}`,
-    no: n.startsWith('90') ? n.replace(/^90(\d{3})(\d{3})(\d\d)(\d\d)$/, '0$1 $2 $3 $4') : '+' + n
-  };
-}
-function bildir(m) { $('mesaj').textContent = m; clearTimeout(sayac); sayac = setTimeout(() => $('mesaj').textContent = '', 3500); }
-
-const stil = document.createElement('style');
-stil.textContent = TASARIMLAR.map((d, i) => cssYaz(d, i + 1)).join('\n');
-document.head.append(stil);
-$('adet').textContent = TASARIMLAR.length;
-$('liste').innerHTML = TASARIMLAR.map((d, i) => `<article class="kart" data-k="${d.k}">
-  <div class="ekran"><div class="sayfa"><i></i><i></i><i style="width:85%"></i><i style="width:92%"></i><i style="width:60%"></i></div><div class="on"></div></div>
-  <div class="alt"><h2><span>${cift(i + 1)}</span>${d.n}</h2><div class="is"><button class="kopya" data-i="${i}">Kodu kopyala</button><button class="dene" data-i="${i}" aria-pressed="false">Sayfada dene</button></div></div>
-</article>`).join('');
-$('filtre').innerHTML = Object.entries(GRUP).map(([k, ad]) => `<button data-g="${k}" aria-pressed="${k === 'hepsi'}">${ad} (${k === 'hepsi' ? TASARIMLAR.length : TASARIMLAR.filter(d => d.k === k).length})</button>`).join('');
-
-function ciz() {
-  const v = veri();
-  document.querySelectorAll('.on').forEach((e, i) => {
-    e.innerHTML = htmlYaz(TASARIMLAR[i], i + 1, v).replace('<details', '<details open');
-    e.querySelectorAll('a').forEach(a => a.tabIndex = -1);
-  });
-  $('canli').innerHTML = deneNo ? htmlYaz(TASARIMLAR[deneNo - 1], deneNo, v) : '';
-  $('hata').textContent = $('no').value && !gecerli(numara()) ? 'Numara eksik ya da fazla görünüyor. Örnek: 0532 123 45 67' : '';
-}
-$('no').oninput = $('msg').oninput = ciz;
-ciz();
-
-document.addEventListener('click', async e => {
-  const a = e.target.closest('.on a, #canli a');
-  if (a && (a.closest('.on') || !gecerli(numara()))) {
-    e.preventDefault();
-    if (a.closest('#canli')) bildir('Denemek için yukarıya numaranı yaz.');
-    return;
-  }
-  const b = e.target.closest('button');
-  if (!b) return;
-  if (b.dataset.g) {
-    document.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.kart').forEach(k => k.hidden = b.dataset.g !== 'hepsi' && k.dataset.k !== b.dataset.g);
-    if ($('liste').getBoundingClientRect().top < 0) $('liste').scrollIntoView();
-  } else if (b.classList.contains('kopya')) {
-    const i = +b.dataset.i;
-    try {
-      await navigator.clipboard.writeText(kodYaz(TASARIMLAR[i], i + 1, veri()));
-      bildir(gecerli(numara()) ? 'Kod kopyalandı.' : 'Kod örnek numarayla kopyalandı. 905000000000 yerine kendi numaranı yaz.');
-    } catch { bildir('Kopyalanamadı. Tarayıcı pano iznini kontrol et.'); }
-  } else if (b.classList.contains('dene')) {
-    const n = +b.dataset.i + 1;
-    deneNo = deneNo === n ? 0 : n;
-    document.querySelectorAll('.dene').forEach(x => { const ac = +x.dataset.i + 1 === deneNo; x.setAttribute('aria-pressed', ac); x.textContent = ac ? 'Kaldır' : 'Sayfada dene'; });
-    ciz();
-  }
-});
-</script>
+<script src="akilli.js"></script>
+<script src="kod.js"></script>
+<script src="sayfa.js"></script>
 </body>
 </html>
