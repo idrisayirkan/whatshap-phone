@@ -45,3 +45,7 @@ JavaScript yalnızca seçilen özellik gerektiriyorsa koda eklenir. Kod dışar�
 | `qrcode.js` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT |
 
 WhatsApp, Meta'nın markasıdır. Bu projenin WhatsApp ile resmî bir bağlantısı yoktur.
+
+## Lisans
+
+[MIT](LICENSE). Ticari siteler dahil serbestçe kullanabilir, değiştirebilir ve paylaşabilirsin.
